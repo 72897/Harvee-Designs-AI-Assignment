@@ -1,0 +1,16 @@
+customer_id,customer_name,email,sales_amount,sales_date,product_category,country
+C1001,Amit Kumar,amit@gmail.com,1500,2026-05-01,Electronics,India
+C1002,Sarah Connor,sarah@skynet.com,3200,2026-05-15,Electronics,USA
+C1003,John Doe,john@doe.com,450,2026-05-12,Clothing,Canada
+C1004,Amit Kumar,amit@gmail.com,2100,2026-06-02,Electronics,India
+C1005,Emma Watson,emma@hogwarts.uk,1200,2026-06-18,Books,UK
+C1006,Bruce Wayne,bruce@wayne.corp,8500,2026-06-25,Automotive,USA
+C1007,Priya Sharma,priya@yahoo.in,750,2026-06-20,Clothing,India
+C1008,Clark Kent,clark@dailyplanet.com,320,2026-07-01,Books,USA
+C1009,John Doe,john@doe.com,450,2026-05-12,Clothing,Canada
+C1010,Tony Stark,tony@stark.com,12500,2026-07-04,Electronics,USA
+C1011,Peter Parker,peter@dailybugle.com,150,2026-07-05,Books,USA
+C1012,Diana Prince,diana@themyscira.gov,6200,2026-06-10,Jewelry,Greece
+C1013,Steve Rogers,steve@shield.gov,400,2026-07-02,Clothing,USA
+C1014,Barry Allen,barry@ccpd.gov,1100,2026-07-06,Electronics,USA
+C1015,Arthur Curry,arthur@atlantis.gov,2400,2026-06-30,Sports,Australia
