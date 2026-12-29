@@ -13,8 +13,8 @@ export const sanitizeColumnName = (name) => {
     .replace(/^[^a-z_]/g, '_$&')  // prefix with underscore if it starts with a number
     .replace(/__+/g, '_');        // squeeze multiple underscores
   
-  if (sanitized === 'id') {
-    sanitized = 'row_id'; // Avoid conflict with primary keys
+  if (sanitized === 'row_id') {
+    sanitized = 'source_row_id'; // row_id is the generated primary key
   }
   return sanitized;
 };
@@ -77,6 +77,16 @@ export const detectSchema = (rows) => {
     });
   }
 
+  // Different headers can sanitize to the same name, so make each one unique
+  const usedNames = new Set();
+  const uniqueName = (header) => {
+    const base = sanitizeColumnName(header);
+    let name = base;
+    for (let n = 2; usedNames.has(name); n++) name = `${base}_${n}`;
+    usedNames.add(name);
+    return name;
+  };
+
   // Determine final type
   const columns = headers.map(header => {
     const counts = columnTypeCounts[header];
@@ -95,7 +105,7 @@ export const detectSchema = (rows) => {
     }
 
     return {
-      name: sanitizeColumnName(header),
+      name: uniqueName(header),
       originalName: header,
       dbType
     };
