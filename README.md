@@ -6,12 +6,23 @@ This repository contains the complete implementation for the Full-Stack Develope
 
 ---
 
+## The problem it solves
+
+A university has to give out course seats by marks, preferences and reserved categories. Done in a spreadsheet, it takes days, and rejected students get no reason. The second task is about people who have data but do not know SQL and wait for a developer with every question.
+
+**What users run into**
+
+- Students ask why they were rejected and nobody can answer quickly
+- One mistake in the reservation rules changes every seat after it
+- Simple questions about an Excel file need SQL
+- A generated query could change or delete data, so only SELECT is allowed
+
 ## 🛠️ Technology Stack
 *   **Frontend**: React (Vite), Tailwind CSS (Premium Dark Mode + Glassmorphism UI), Lucide Icons, Recharts (Dynamic Visualization), Axios.
 *   **Backend**: Node.js, Express.js (ES Modules), Multer (file parsing), csv-parser, xlsx.
 *   **Database (Task 1)**: MongoDB (for candidate records, courses, and AI chat logs).
 *   **Database (Task 2)**: SQLite (Default zero-config in-process SQL engine) or PostgreSQL (fully supported via `.env` configuration).
-*   **AI Integration**: Wrapper supporting Google Gemini API (`gemini-1.5-flash`) or OpenAI API (`gpt-4o-mini`).
+*   **AI Integration**: Wrapper supporting Google Gemini API (`gemini-3.5-flash-lite`) or OpenAI API (`gpt-4o-mini`).
 
 ---
 
@@ -42,7 +53,7 @@ harvee_design_kunal/
 ## 🚀 Setup & Execution Guide
 
 ### Prerequisites
-1.  **Node.js**: Version 18.x or 20.x+ installed.
+1.  **Node.js**: Version 22 or newer.
 2.  **MongoDB**: Ensure a local MongoDB server is running on `mongodb://localhost:27017` (default port).
 
 ### 1. Backend Environment Setup
