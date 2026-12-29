@@ -224,7 +224,7 @@ export default function Task1AllocationManager({
           <button
             onClick={handleSeedData}
             disabled={loading}
-            className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-lg text-sm text-white font-medium shadow-md shadow-indigo-500/10 flex items-center space-x-2 disabled:opacity-50"
+            className="px-4 py-2 bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-lg text-sm text-white font-medium shadow-md shadow-indigo-500/10 flex items-center space-x-2 disabled:opacity-50"
           >
             {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : null}
             <span>Seed & Auto Alloc</span>
@@ -243,13 +243,13 @@ export default function Task1AllocationManager({
       {/* Notifications */}
       {errorMsg && (
         <div className="p-4 bg-red-950/40 border border-red-500/30 text-red-400 text-sm rounded-lg flex items-center space-x-2">
-          <Info className="h-5 w-5 flex-shrink-0" />
+          <Info className="h-5 w-5 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
       {successMsg && (
         <div className="p-4 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-sm rounded-lg flex items-center space-x-2">
-          <Check className="h-5 w-5 flex-shrink-0" />
+          <Check className="h-5 w-5 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -347,7 +347,7 @@ export default function Task1AllocationManager({
                       </td>
                       <td className="py-3 text-center font-bold text-indigo-400">{student.marks}</td>
                       <td className="py-3 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold border border-slate-700 bg-slate-800/50">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold border border-slate-700 bg-slate-800/50">
                           {student.category}
                         </span>
                       </td>
@@ -379,7 +379,7 @@ export default function Task1AllocationManager({
                           <select
                             value={student.allocatedCourse?._id || (student.allocationStatus === 'Unallocated' ? 'unalloc' : '')}
                             onChange={(e) => handleOverrideAllocation(student.studentId, e.target.value)}
-                            className="bg-dark-950 border border-slate-800 text-[9px] text-slate-400 p-0.5 rounded focus:outline-none max-w-[110px]"
+                            className="bg-dark-950 border border-slate-800 text-[9px] text-slate-400 p-0.5 rounded-sm focus:outline-hidden max-w-[110px]"
                           >
                             <option value="">-- Override --</option>
                             <option value="unalloc">❌ Unallocate</option>
@@ -410,7 +410,7 @@ export default function Task1AllocationManager({
 
       {/* Add Course Modal */}
       {showAddCourse && (
-        <div className="fixed inset-0 bg-dark-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-dark-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
           <div className="glass-panel p-6 w-full max-w-md border border-slate-700">
             <h3 className="text-lg font-bold text-white mb-4">Add Course</h3>
             <form onSubmit={handleCreateCourse} className="space-y-4">
@@ -422,7 +422,7 @@ export default function Task1AllocationManager({
                   placeholder="e.g. Computer Science Engineering"
                   value={courseForm.courseName}
                   onChange={e => setCourseForm({ ...courseForm, courseName: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden focus:border-indigo-500"
                 />
               </div>
 
@@ -435,7 +435,7 @@ export default function Task1AllocationManager({
                     required
                     value={courseForm.totalSeats}
                     onChange={e => setCourseForm({ ...courseForm, totalSeats: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden focus:border-indigo-500"
                   />
                 </div>
                 <div>
@@ -446,7 +446,7 @@ export default function Task1AllocationManager({
                     required
                     value={courseForm.General}
                     onChange={e => setCourseForm({ ...courseForm, General: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -460,7 +460,7 @@ export default function Task1AllocationManager({
                     required
                     value={courseForm.OBC}
                     onChange={e => setCourseForm({ ...courseForm, OBC: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-2 py-1 text-sm text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -471,7 +471,7 @@ export default function Task1AllocationManager({
                     required
                     value={courseForm.SC}
                     onChange={e => setCourseForm({ ...courseForm, SC: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-2 py-1 text-sm text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -482,7 +482,7 @@ export default function Task1AllocationManager({
                     required
                     value={courseForm.ST}
                     onChange={e => setCourseForm({ ...courseForm, ST: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-2 py-1 text-sm text-white focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -497,7 +497,7 @@ export default function Task1AllocationManager({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-sm text-white font-semibold rounded"
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-sm text-white font-semibold rounded-sm"
                 >
                   Create Course
                 </button>
@@ -509,7 +509,7 @@ export default function Task1AllocationManager({
 
       {/* Add Student Modal */}
       {showAddStudent && (
-        <div className="fixed inset-0 bg-dark-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-dark-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
           <div className="glass-panel p-6 w-full max-w-lg border border-slate-700">
             <h3 className="text-lg font-bold text-white mb-4">Register Student</h3>
             <form onSubmit={handleCreateStudent} className="space-y-4">
@@ -522,7 +522,7 @@ export default function Task1AllocationManager({
                     placeholder="e.g. STU101"
                     value={studentForm.studentId}
                     onChange={e => setStudentForm({ ...studentForm, studentId: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -533,7 +533,7 @@ export default function Task1AllocationManager({
                     placeholder="e.g. Kunal Singh"
                     value={studentForm.name}
                     onChange={e => setStudentForm({ ...studentForm, name: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -549,7 +549,7 @@ export default function Task1AllocationManager({
                     required
                     value={studentForm.marks}
                     onChange={e => setStudentForm({ ...studentForm, marks: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -557,7 +557,7 @@ export default function Task1AllocationManager({
                   <select
                     value={studentForm.category}
                     onChange={e => setStudentForm({ ...studentForm, category: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden"
                   >
                     <option value="General">General</option>
                     <option value="OBC">OBC</option>
@@ -572,7 +572,7 @@ export default function Task1AllocationManager({
                     required
                     value={studentForm.applicationDate}
                     onChange={e => setStudentForm({ ...studentForm, applicationDate: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-sm px-3 py-2 text-sm text-white focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -590,7 +590,7 @@ export default function Task1AllocationManager({
                         required
                         value={studentForm.pref1}
                         onChange={e => setStudentForm({ ...studentForm, pref1: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-800 rounded p-2 text-xs text-white focus:outline-none"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-sm p-2 text-xs text-white focus:outline-hidden"
                       >
                         <option value="">Select Course</option>
                         {courses.map(c => <option key={c._id} value={c._id}>{c.courseName}</option>)}
@@ -602,7 +602,7 @@ export default function Task1AllocationManager({
                         required
                         value={studentForm.pref2}
                         onChange={e => setStudentForm({ ...studentForm, pref2: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-800 rounded p-2 text-xs text-white focus:outline-none"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-sm p-2 text-xs text-white focus:outline-hidden"
                       >
                         <option value="">Select Course</option>
                         {courses.map(c => <option key={c._id} value={c._id}>{c.courseName}</option>)}
@@ -614,7 +614,7 @@ export default function Task1AllocationManager({
                         required
                         value={studentForm.pref3}
                         onChange={e => setStudentForm({ ...studentForm, pref3: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-800 rounded p-2 text-xs text-white focus:outline-none"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-sm p-2 text-xs text-white focus:outline-hidden"
                       >
                         <option value="">Select Course</option>
                         {courses.map(c => <option key={c._id} value={c._id}>{c.courseName}</option>)}
@@ -635,7 +635,7 @@ export default function Task1AllocationManager({
                 <button
                   type="submit"
                   disabled={courses.length < 3}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-sm text-white font-semibold rounded disabled:opacity-50"
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-sm text-white font-semibold rounded-sm disabled:opacity-50"
                 >
                   Register
                 </button>

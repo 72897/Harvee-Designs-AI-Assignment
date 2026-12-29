@@ -73,7 +73,7 @@ export default function App() {
               We couldn't connect to the backend server at <code className="text-indigo-400 font-mono">http://localhost:5000</code>.
             </p>
           </div>
-          <div className="p-4 bg-dark-950 rounded text-xs text-left text-slate-400 font-mono space-y-2 border border-slate-900">
+          <div className="p-4 bg-dark-950 rounded-sm text-xs text-left text-slate-400 font-mono space-y-2 border border-slate-900">
             <div>1. Ensure MongoDB service is running</div>
             <div>2. Open terminal in backend folder</div>
             <div>3. Add GEMINI_API_KEY in backend/.env</div>
@@ -123,7 +123,7 @@ export default function App() {
                   </div>
                   <button
                     onClick={refreshAllData}
-                    className="p-2 border border-slate-800 hover:border-slate-700 rounded bg-dark-900 text-slate-400 hover:text-white transition-all flex items-center space-x-1 text-xs self-start sm:self-center"
+                    className="p-2 border border-slate-800 hover:border-slate-700 rounded-sm bg-dark-900 text-slate-400 hover:text-white transition-all flex items-center space-x-1 text-xs self-start sm:self-center"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     <span>Sync Data</span>

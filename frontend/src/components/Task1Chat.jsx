@@ -71,7 +71,7 @@ export default function Task1Chat({ API_URL }) {
           return (
             <div key={idx} className={`flex ${isAssistant ? 'justify-start' : 'justify-end'} items-start space-x-2.5`}>
               {isAssistant && (
-                <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white flex-shrink-0">
+                <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0">
                   <Bot className="h-4 w-4" />
                 </div>
               )}
@@ -86,7 +86,7 @@ export default function Task1Chat({ API_URL }) {
                 </div>
               </div>
               {!isAssistant && (
-                <div className="h-8 w-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 flex-shrink-0">
+                <div className="h-8 w-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 shrink-0">
                   <User className="h-4 w-4" />
                 </div>
               )}
@@ -96,7 +96,7 @@ export default function Task1Chat({ API_URL }) {
 
         {loading && (
           <div className="flex justify-start items-center space-x-2.5">
-            <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white flex-shrink-0 animate-pulse">
+            <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 animate-pulse">
               <Bot className="h-4 w-4" />
             </div>
             <div className="p-4 rounded-xl bg-dark-900/60 border border-slate-800/80 text-slate-400 text-sm flex items-center space-x-2">
@@ -135,7 +135,7 @@ export default function Task1Chat({ API_URL }) {
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleSendMessage()}
           placeholder="Ask about allocation percentages, course fill rate, or specific candidate status..."
-          className="flex-1 bg-dark-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+          className="flex-1 bg-dark-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-hidden focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
         />
         <button
           onClick={() => handleSendMessage()}

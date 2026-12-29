@@ -188,7 +188,7 @@ C1010,Tony Stark,tony@stark.com,12500,2026-07-04,Electronics,USA`;
                 <div>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center space-x-2.5">
-                      <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded">
+                      <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded-sm">
                         <FileSpreadsheet className="h-4 w-4" />
                       </div>
                       <h4 className="font-semibold text-slate-100 text-sm truncate max-w-[200px]" title={dataset.tableName}>
@@ -222,7 +222,7 @@ C1010,Tony Stark,tony@stark.com,12500,2026-07-04,Electronics,USA`;
                     {dataset.columns.map((col) => (
                       <span 
                         key={col.name} 
-                        className="px-1.5 py-0.5 bg-dark-900 border border-slate-800 text-slate-300 text-[10px] rounded"
+                        className="px-1.5 py-0.5 bg-dark-900 border border-slate-800 text-slate-300 text-[10px] rounded-sm"
                         title={`${col.name} (${col.type})`}
                       >
                         {col.name}:<span className="text-slate-500 text-[8px] font-bold">{col.type.substring(0,3)}</span>

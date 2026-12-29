@@ -211,7 +211,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                 setActiveSql('');
                 setInsights('');
               }}
-              className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-hidden focus:border-indigo-500"
             >
               {datasets.map(d => (
                 <option key={d.tableName} value={d.tableName}>{d.displayName}</option>
@@ -236,7 +236,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                       <button
                         key={t.label}
                         onClick={() => setInput(t.prompt)}
-                        className="w-full text-left px-2 py-1.5 bg-dark-900 hover:bg-slate-800 text-[10px] text-slate-300 hover:text-white rounded border border-slate-800/80 transition-colors truncate"
+                        className="w-full text-left px-2 py-1.5 bg-dark-900 hover:bg-slate-800 text-[10px] text-slate-300 hover:text-white rounded-sm border border-slate-800/80 transition-colors truncate"
                       >
                         {t.label}
                       </button>
@@ -263,7 +263,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                   onClick={() => {
                     setInput(h.question);
                   }}
-                  className="p-2.5 border border-slate-800/60 rounded bg-dark-950/20 hover:border-indigo-500/30 hover:bg-slate-900/10 cursor-pointer transition-all"
+                  className="p-2.5 border border-slate-800/60 rounded-sm bg-dark-950/20 hover:border-indigo-500/30 hover:bg-slate-900/10 cursor-pointer transition-all"
                 >
                   <div className="flex justify-between items-center text-[10px]">
                     <span className="text-slate-500 font-semibold truncate max-w-[100px]">{h.datasetName}</span>
@@ -276,7 +276,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                     </span>
                   </div>
                   <p className="text-xs font-medium text-slate-300 mt-1 line-clamp-1">{h.question}</p>
-                  <code className="block text-[9px] font-mono text-indigo-400 mt-1 truncate bg-dark-950/60 p-1 rounded">
+                  <code className="block text-[9px] font-mono text-indigo-400 mt-1 truncate bg-dark-950/60 p-1 rounded-sm">
                     {h.sqlQuery}
                   </code>
                 </div>
@@ -312,9 +312,9 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                 <p className="max-w-xs text-xs">
                   Ask questions in natural language like:
                   <br />
-                  <code className="text-indigo-400 bg-indigo-950/20 px-1 rounded">"Show top 5 customers by sales"</code> or 
+                  <code className="text-indigo-400 bg-indigo-950/20 px-1 rounded-sm">"Show top 5 customers by sales"</code> or 
                   <br />
-                  <code className="text-indigo-400 bg-indigo-950/20 px-1 rounded">"Show categories with average sales amount"</code>
+                  <code className="text-indigo-400 bg-indigo-950/20 px-1 rounded-sm">"Show categories with average sales amount"</code>
                 </p>
               </div>
             ) : (
@@ -324,7 +324,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                   <div key={idx} className="space-y-2">
                     <div className={`flex ${isAssistant ? 'justify-start' : 'justify-end'} items-start space-x-2.5`}>
                       {isAssistant && (
-                        <div className="h-8 w-8 rounded bg-indigo-600 flex items-center justify-center text-white flex-shrink-0">
+                        <div className="h-8 w-8 rounded-sm bg-indigo-600 flex items-center justify-center text-white shrink-0">
                           <Bot className="h-4 w-4" />
                         </div>
                       )}
@@ -336,7 +336,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                         {msg.content}
                       </div>
                       {!isAssistant && (
-                        <div className="h-8 w-8 rounded bg-slate-800 flex items-center justify-center text-slate-300 flex-shrink-0">
+                        <div className="h-8 w-8 rounded-sm bg-slate-800 flex items-center justify-center text-slate-300 shrink-0">
                           <User className="h-4 w-4" />
                         </div>
                       )}
@@ -344,7 +344,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
 
                     {/* Display generated SQL inside chatbot bubble */}
                     {isAssistant && msg.sql && (
-                      <div className="ml-10 max-w-[85%] bg-slate-950 border border-slate-900 rounded p-3">
+                      <div className="ml-10 max-w-[85%] bg-slate-950 border border-slate-900 rounded-sm p-3">
                         <div className="flex justify-between items-center text-[10px] text-slate-500 uppercase font-bold mb-1.5 pb-1 border-b border-slate-900/80">
                           <span>Generated SQL</span>
                           <span className="text-indigo-400 font-mono">SQLite syntax</span>
@@ -353,8 +353,8 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
                           {msg.sql}
                         </pre>
                         {msg.isError && (
-                          <div className="mt-2 p-2 border border-red-500/20 bg-red-950/25 text-red-400 text-xs rounded flex items-center space-x-1.5">
-                            <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" />
+                          <div className="mt-2 p-2 border border-red-500/20 bg-red-950/25 text-red-400 text-xs rounded-sm flex items-center space-x-1.5">
+                            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                             <span className="font-mono text-[10px] break-all">{msg.errorMsg}</span>
                           </div>
                         )}
@@ -367,7 +367,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
 
             {loading && (
               <div className="flex justify-start items-center space-x-2.5">
-                <div className="h-8 w-8 rounded bg-indigo-600 flex items-center justify-center text-white flex-shrink-0 animate-pulse">
+                <div className="h-8 w-8 rounded-sm bg-indigo-600 flex items-center justify-center text-white shrink-0 animate-pulse">
                   <Bot className="h-4 w-4" />
                 </div>
                 <div className="p-3 rounded-lg bg-dark-900/60 border border-slate-800/80 text-slate-400 text-sm flex items-center space-x-1">
@@ -389,7 +389,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
               onKeyDown={e => e.key === 'Enter' && handleSendMessage()}
               disabled={loading || !selectedTable}
               placeholder={selectedTable ? "Ask questions about this dataset..." : "Please upload/select a table first..."}
-              className="flex-1 bg-dark-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="flex-1 bg-dark-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-hidden focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
             <button
               onClick={handleSendMessage}
@@ -406,16 +406,16 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
           <div className="glass-panel p-6 space-y-4">
             
             {/* AI Insights Card */}
-            <div className="bg-gradient-to-tr from-indigo-950/20 to-purple-950/20 border border-indigo-500/20 rounded-lg p-4">
+            <div className="bg-linear-to-tr from-indigo-950/20 to-purple-950/20 border border-indigo-500/20 rounded-lg p-4">
               <div className="flex items-center space-x-1.5 text-indigo-400 font-semibold text-xs mb-1.5 uppercase tracking-wide">
                 <FileText className="h-4 w-4" />
                 <span>AI Data Insights Takeaway</span>
               </div>
               {loadingInsights ? (
                 <div className="space-y-2 py-1.5">
-                  <div className="h-2 bg-slate-800/50 rounded w-11/12 animate-pulse" />
-                  <div className="h-2 bg-slate-800/50 rounded w-10/12 animate-pulse" />
-                  <div className="h-2 bg-slate-800/50 rounded w-8/12 animate-pulse" />
+                  <div className="h-2 bg-slate-800/50 rounded-sm w-11/12 animate-pulse" />
+                  <div className="h-2 bg-slate-800/50 rounded-sm w-10/12 animate-pulse" />
+                  <div className="h-2 bg-slate-800/50 rounded-sm w-8/12 animate-pulse" />
                 </div>
               ) : insights ? (
                 <div className="text-xs text-slate-300 leading-relaxed whitespace-pre-line prose prose-invert">
@@ -466,7 +466,7 @@ export default function Task2ChatConsole({ datasets, API_URL }) {
 
             {/* TAB 1: Grid table */}
             {resultTab === 'table' && (
-              <div className="overflow-x-auto max-h-[300px] overflow-y-auto border border-slate-900 rounded">
+              <div className="overflow-x-auto max-h-[300px] overflow-y-auto border border-slate-900 rounded-sm">
                 <table className="min-w-full divide-y divide-slate-800 text-xs">
                   <thead className="bg-dark-950/80 sticky top-0">
                     <tr className="text-left text-slate-400 font-semibold">

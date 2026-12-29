@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
 import dotenv from 'dotenv';
 
@@ -35,20 +35,12 @@ export const callLLM = async (prompt, systemInstruction = '') => {
       throw new Error('Gemini API Key is missing. Please add GEMINI_API_KEY to backend/.env');
     }
     
-    // Using standard @google/generative-ai
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ 
-      model: 'gemini-2.5-flash',
-      generationConfig: { temperature: 0.1 }
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-flash-lite',
+      contents: prompt,
+      config: { temperature: 0.1, ...(systemInstruction && { systemInstruction }) }
     });
-
-    let fullPrompt = prompt;
-    if (systemInstruction) {
-      fullPrompt = `${systemInstruction}\n\nUser Question:\n${prompt}`;
-    }
-    
-    const result = await model.generateContent(fullPrompt);
-    const response = await result.response;
-    return response.text().trim();
+    return response.text.trim();
   }
 };

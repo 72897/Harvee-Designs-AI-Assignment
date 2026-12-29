@@ -75,7 +75,7 @@ export default function Task1Dashboard({ stats }) {
         {statCards.map((card, i) => {
           const Icon = card.icon;
           return (
-            <div key={i} className={`p-6 bg-gradient-to-br border rounded-xl glass-card flex items-center justify-between`}>
+            <div key={i} className={`p-6 bg-linear-to-br border rounded-xl glass-card flex items-center justify-between`}>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{card.title}</p>
                 <h3 className="text-3xl font-bold text-white mt-1">{card.value}</h3>

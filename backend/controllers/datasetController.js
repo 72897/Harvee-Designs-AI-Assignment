@@ -29,7 +29,7 @@ const parseCSV = (filePath) => {
 
 // Helper to parse Excel file to row objects
 const parseExcel = (filePath) => {
-  const workbook = xlsx.readFile(filePath);
+  const workbook = xlsx.read(fs.readFileSync(filePath));
   const sheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[sheetName];
   return xlsx.utils.sheet_to_json(worksheet);
